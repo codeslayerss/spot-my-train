@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#08090C" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Spot My Train — know where your train is, and know where to walk. Live position between stations for Indian Railways, plus walking directions to your platform inside the station."
+    />
+    <meta property="og:title" content="Spot My Train — Indian Railways Live Network" />
+    <meta
+      property="og:description"
+      content="Live train position between stations, and walking directions to your platform inside the station."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Spot My Train" />
+    <meta name="apple-mobile-web-app-title" content="Spot My Train" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- The locator-on-a-rail mark, inlined so there is no extra request. -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230C0E13%27/%3E%3Cpath d=%27M17 56 L27.5 30 M47 56 L36.5 30%27 stroke=%27%233A4150%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 fill=%27none%27/%3E%3Cpath d=%27M20.6 47.5 H43.4%27 stroke=%27%233A4150%27 stroke-width=%272.4%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M32 8c-6.6 0-12 5.3-12 11.9 0 8.6 10.6 19.6 11.4 20.4a0.85 0.85 0 0 0 1.2 0C33.4 39.5 44 28.5 44 19.9 44 13.3 38.6 8 32 8Z%27 fill=%27%23F79009%27/%3E%3Ccircle cx=%2732%27 cy=%2719.6%27 r=%274.5%27 fill=%27%230C0E13%27/%3E%3C/svg%3E"
+    />
+    <!-- The faces are self-hosted (see src/styles/fonts.css): no round trip to
+         fonts.googleapis.com before the first paint, and the type still lands
+         on a phone with bad signal in a station. The two that draw the very
+         first screen — the display voice and the body voice — are preloaded;
+         the rest are fetched by the CSS as usual. -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/moderniz.woff2"
+      crossorigin
+    />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/roboto-400.woff2" crossorigin />
+    <!-- The hero film is the first thing on screen and the whole first
+         impression, so its metadata is fetched alongside the bundle rather
+         than after it. Restored as it was: this is part of the hero's original
+         loading path, and trading it away for a tidier console is not a trade
+         worth making on the one asset the opening depends on. -->
+    <link rel="preload" as="video" href="/media/hero-rail.mp4" type="video/mp4" />
+    <title>Spot My Train — Indian Railways Live Network</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

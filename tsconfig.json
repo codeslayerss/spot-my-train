@@ -1,0 +1,49 @@
+{
+  // ───────────────────────────────────────────────────────────────────────
+  // TypeScript, added alongside ~60 existing .jsx files rather than instead
+  // of them.
+  //
+  // `allowJs` with `checkJs: false` is the whole point of this config: the
+  // JavaScript that already works keeps compiling untouched and is never
+  // type-checked, while anything written as .ts/.tsx is held to `strict`.
+  // Turning `checkJs` on would surface thousands of errors across a codebase
+  // that was never annotated, which is how a TypeScript migration turns into
+  // a rewrite nobody asked for. Convert files one at a time by renaming them.
+  //
+  // `noEmit` because Vite (esbuild) does the transpiling. `tsc` here is a
+  // type-checker only — run it with `npm run typecheck`.
+  // ───────────────────────────────────────────────────────────────────────
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    /* Bundler mode — Vite resolves and emits, tsc only checks. */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Coexistence with the existing JavaScript. */
+    "allowJs": true,
+    "checkJs": false,
+
+    /* Strictness, applied only to .ts/.tsx by virtue of checkJs being off. */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+
+    /* Mirrors the `@/*` alias in vite.config.js and the old jsconfig.json.
+       No `baseUrl` — TypeScript 7 removed it, and paths now resolve relative
+       to this file, which is what was wanted anyway. */
+    "paths": { "@/*": ["./src/*"] }
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist", "server", "ml", "sih", "deck"]
+}

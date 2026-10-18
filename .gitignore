@@ -1,0 +1,15 @@
+
+*.local
+.DS_Store
+.deckshots/
+.env
+.env.local
+.shots
+.shots/
+.vercel
+.vercel
+dist
+dist-ssr
+node_modules
+npm-debug.log*
+server/data/
